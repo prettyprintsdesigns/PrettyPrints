@@ -1522,3 +1522,34 @@ dialog.legal::backdrop {
 /* Sin selector de cantidad: el precio queda a la izquierda */
 .cart-line-row { justify-content: flex-start; }
 
+
+/* Aviso flotante al añadir a la bolsa (sin abrir el panel) */
+.toast-bolsa {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translate(-50%, 20px);
+    max-width: calc(100vw - 32px);
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: var(--brown-text);
+    color: var(--white);
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-align: center;
+    box-shadow: 0 10px 24px rgba(74, 59, 50, 0.3);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    z-index: 1600;
+}
+
+.toast-bolsa.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .toast-bolsa { transition: none; }
+}
+
