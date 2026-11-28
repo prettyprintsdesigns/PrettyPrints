@@ -346,6 +346,23 @@
         if (e.key === 'Escape' && drawer && drawer.classList.contains('open')) closeCart();
     });
 
+    /* Aviso flotante breve: no abre la bolsa */
+    function mostrarAviso(msg) {
+        var t = document.getElementById('toast-bolsa');
+        if (!t) {
+            t = document.createElement('div');
+            t.id = 'toast-bolsa';
+            t.className = 'toast-bolsa';
+            t.setAttribute('role', 'status');
+            t.setAttribute('aria-live', 'polite');
+            document.body.appendChild(t);
+        }
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(t._timer);
+        t._timer = setTimeout(function () { t.classList.remove('show'); }, 2500);
+    }
+
     function addFromCard(card) {
         var title = $('.product-title', card);
         var img = $('.slides img', card);
@@ -359,17 +376,17 @@
         var found = cart.filter(function (i) { return i.id === id; })[0];
         var live = $('#cart-live');
         if (found) {
-            // Producto digital: no se duplica, solo se avisa
+            // Producto digital: no se duplica, solo se avisa (la bolsa no se abre)
             var msg = '«' + name + '» ya está en tu bolsa.';
-            showNotice(msg);
+            mostrarAviso(msg);
             if (live) live.textContent = msg;
-            openCart();
             return;
         }
         cart.push({ id: id, name: name, cents: Math.round(price * 100), image: img ? img.getAttribute('src') : '', qty: 1 });
         cartChanged();
+        var ok = '¡«' + name + '» añadida a la bolsa!';
+        mostrarAviso(ok);
         if (live) live.textContent = name + ' añadida a la bolsa.';
-        openCart();
     }
 
     document.addEventListener('click', function (e) {
@@ -650,4 +667,6 @@
 
     render();
 })();
+
+
 
