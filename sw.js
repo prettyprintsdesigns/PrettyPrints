@@ -3,7 +3,7 @@
  * Cambia CACHE_VERSION cada vez que modifiques index.html, style.css o script.js
  * para que los visitantes reciban la versión nueva.
  */
-const CACHE_VERSION = 'pretty-prints-v2';
+const CACHE_VERSION = 'pretty-prints-v3';
 
 const APP_SHELL = [
   './',
